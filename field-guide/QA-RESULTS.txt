@@ -1,0 +1,9 @@
+Local synthetic fixture only. Native Chromium 138. Physical devices and actual hosted storage not tested.
+PASS 1366x900: current, legend, exact clipboard, reverse, profiles, search, release notes, legacy, viewport
+PASS 1180x820: current, legend, exact clipboard, reverse, profiles, search, release notes, legacy, viewport
+PASS 820x1180: current, legend, exact clipboard, reverse, profiles, search, release notes, legacy, viewport
+PASS 880x400: current, legend, exact clipboard, reverse, profiles, search, release notes, legacy, viewport
+PASS 400x880: current, legend, exact clipboard, reverse, profiles, search, release notes, legacy, viewport
+Verified plan: 28 paths; 1 new packs; 1 total packs
+Verified plan: 29 paths; 3 new packs; 4 total packs
+PASS seed, immutable append, old URL parity, read-only current/rollback, exact MIME/hash, auth, method/path denial, multipart and corrupt-slice refusal

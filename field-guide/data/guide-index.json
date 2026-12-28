@@ -1,0 +1,1834 @@
+{
+  "schemaVersion": 2,
+  "guideVersion": "1.0.0",
+  "project": "Example Project",
+  "audience": "private",
+  "audienceAuthorized": false,
+  "defaultSet": "example-current",
+  "currentSets": [
+    "example-current"
+  ],
+  "sets": [
+    {
+      "id": "example-legacy",
+      "environment": "Synthetic Example",
+      "version": "1.0.0",
+      "label": "Example 1.0.0",
+      "detail": "Fictional fixture; not a deployed application. Native browser captures generated from fixtures/example.html.",
+      "note": "All example screens are captured across five CSS viewport profiles.",
+      "releaseNotes": [
+        "Synthetic example only.",
+        "Full, Tablet and Mobile captures use the same fictional UI."
+      ],
+      "status": "verified",
+      "sections": [
+        "example"
+      ],
+      "captures": {
+        "EX000": "CAP-legacy-overview-full",
+        "EX010": "CAP-legacy-review-full"
+      },
+      "captureViews": {},
+      "fullViews": {
+        "EX000": [
+          {
+            "id": "CAP-legacy-overview-full",
+            "label": "Full"
+          }
+        ],
+        "EX010": [
+          {
+            "id": "CAP-legacy-review-full",
+            "label": "Full"
+          }
+        ]
+      },
+      "profileOrientationViews": {
+        "Tablet": {
+          "landscape": {
+            "EX000": {
+              "id": "CAP-legacy-overview-tablet-landscape",
+              "label": "Tablet-landscape"
+            },
+            "EX010": {
+              "id": "CAP-legacy-review-tablet-landscape",
+              "label": "Tablet-landscape"
+            }
+          },
+          "portrait": {
+            "EX000": {
+              "id": "CAP-legacy-overview-tablet-portrait",
+              "label": "Tablet-portrait"
+            },
+            "EX010": {
+              "id": "CAP-legacy-review-tablet-portrait",
+              "label": "Tablet-portrait"
+            }
+          }
+        },
+        "Mobile": {
+          "landscape": {
+            "EX000": {
+              "id": "CAP-legacy-overview-mobile-landscape",
+              "label": "Mobile-landscape"
+            },
+            "EX010": {
+              "id": "CAP-legacy-review-mobile-landscape",
+              "label": "Mobile-landscape"
+            }
+          },
+          "portrait": {
+            "EX000": {
+              "id": "CAP-legacy-overview-mobile-portrait",
+              "label": "Mobile-portrait"
+            },
+            "EX010": {
+              "id": "CAP-legacy-review-mobile-portrait",
+              "label": "Mobile-portrait"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "example-current",
+      "environment": "Synthetic Example",
+      "version": "1.1.0",
+      "label": "Example 1.1.0",
+      "detail": "Fictional fixture; not a deployed application. Native browser captures generated from fixtures/example.html.",
+      "note": "All example screens are captured across five CSS viewport profiles.",
+      "releaseNotes": [
+        "Synthetic example only.",
+        "Full, Tablet and Mobile captures use the same fictional UI."
+      ],
+      "status": "verified",
+      "sections": [
+        "example"
+      ],
+      "captures": {
+        "EX000": "CAP-current-overview-full",
+        "EX010": "CAP-current-review-full"
+      },
+      "captureViews": {},
+      "fullViews": {
+        "EX000": [
+          {
+            "id": "CAP-current-overview-full",
+            "label": "Full"
+          }
+        ],
+        "EX010": [
+          {
+            "id": "CAP-current-review-full",
+            "label": "Full"
+          }
+        ]
+      },
+      "profileOrientationViews": {
+        "Tablet": {
+          "landscape": {
+            "EX000": {
+              "id": "CAP-current-overview-tablet-landscape",
+              "label": "Tablet-landscape"
+            },
+            "EX010": {
+              "id": "CAP-current-review-tablet-landscape",
+              "label": "Tablet-landscape"
+            }
+          },
+          "portrait": {
+            "EX000": {
+              "id": "CAP-current-overview-tablet-portrait",
+              "label": "Tablet-portrait"
+            },
+            "EX010": {
+              "id": "CAP-current-review-tablet-portrait",
+              "label": "Tablet-portrait"
+            }
+          }
+        },
+        "Mobile": {
+          "landscape": {
+            "EX000": {
+              "id": "CAP-current-overview-mobile-landscape",
+              "label": "Mobile-landscape"
+            },
+            "EX010": {
+              "id": "CAP-current-review-mobile-landscape",
+              "label": "Mobile-landscape"
+            }
+          },
+          "portrait": {
+            "EX000": {
+              "id": "CAP-current-overview-mobile-portrait",
+              "label": "Mobile-portrait"
+            },
+            "EX010": {
+              "id": "CAP-current-review-mobile-portrait",
+              "label": "Mobile-portrait"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "captures": {
+    "CAP-legacy-overview-full": {
+      "screen": "EX000",
+      "asset": {
+        "file": "captures/legacy-overview-full.png",
+        "alt": "Project Overview Full synthetic fixture",
+        "caption": "Project Overview · Full · 1366 × 900 native browser pixels. Synthetic fixture only.",
+        "sha256": "0077f5f86767815cf956a679a605e3c0adcf67ad95a6ce1154e4efcbc0eb5ab8",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 1366,
+          "height": 900,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:23.718572+00:00"
+      },
+      "placements": {
+        "EX001": {
+          "bounds": [
+            13.396779,
+            0.0,
+            73.206442,
+            10.555556
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX002": {
+          "bounds": [
+            78.473874,
+            4.222222,
+            6.372392,
+            2.0
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX003": {
+          "bounds": [
+            15.153734,
+            13.222222,
+            69.692533,
+            22.487847
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX004": {
+          "bounds": [
+            16.691069,
+            24.487847,
+            66.617862,
+            2.444444
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX005": {
+          "bounds": [
+            16.691069,
+            28.487847,
+            9.627791,
+            4.888889
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX001",
+        "EX002",
+        "EX003",
+        "EX004",
+        "EX005"
+      ]
+    },
+    "CAP-legacy-overview-tablet-landscape": {
+      "screen": "EX000",
+      "asset": {
+        "file": "captures/legacy-overview-tablet-landscape.png",
+        "alt": "Project Overview Tablet-landscape synthetic fixture",
+        "caption": "Project Overview · Tablet-landscape · 1180 × 820 native browser pixels. Synthetic fixture only.",
+        "sha256": "f80423a183b545be8d679dd244751f50bd5b2df05dde61107bc0ba085f22407c",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 1180,
+          "height": 820,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:24.028089+00:00"
+      },
+      "placements": {
+        "EX001": {
+          "bounds": [
+            7.627119,
+            0.0,
+            84.745763,
+            11.585366
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX002": {
+          "bounds": [
+            82.962129,
+            4.634146,
+            7.376854,
+            2.195122
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX003": {
+          "bounds": [
+            9.661017,
+            14.512195,
+            80.677966,
+            24.681784
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX004": {
+          "bounds": [
+            11.440678,
+            26.876905,
+            77.118644,
+            2.682927
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX005": {
+          "bounds": [
+            11.440678,
+            31.267149,
+            11.145392,
+            5.365854
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX001",
+        "EX002",
+        "EX003",
+        "EX004",
+        "EX005"
+      ]
+    },
+    "CAP-legacy-overview-tablet-portrait": {
+      "screen": "EX000",
+      "asset": {
+        "file": "captures/legacy-overview-tablet-portrait.png",
+        "alt": "Project Overview Tablet-portrait synthetic fixture",
+        "caption": "Project Overview · Tablet-portrait · 820 × 1180 native browser pixels. Synthetic fixture only.",
+        "sha256": "70f693796ee64759fa2d53651b9b489903f53d3e8e9d3fc432ab55254c1e4941",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 820,
+          "height": 1180,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:24.334697+00:00"
+      },
+      "placements": {
+        "EX001": {
+          "bounds": [
+            0.0,
+            0.0,
+            100.0,
+            7.966102
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX002": {
+          "bounds": [
+            86.457698,
+            3.177966,
+            10.615473,
+            1.525424
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX003": {
+          "bounds": [
+            2.926829,
+            10.0,
+            94.146341,
+            17.151748
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX004": {
+          "bounds": [
+            5.487805,
+            18.592426,
+            89.02439,
+            1.864407
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX005": {
+          "bounds": [
+            5.487805,
+            21.643273,
+            16.038491,
+            3.728814
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX001",
+        "EX002",
+        "EX003",
+        "EX004",
+        "EX005"
+      ]
+    },
+    "CAP-legacy-overview-mobile-landscape": {
+      "screen": "EX000",
+      "asset": {
+        "file": "captures/legacy-overview-mobile-landscape.png",
+        "alt": "Project Overview Mobile-landscape synthetic fixture",
+        "caption": "Project Overview · Mobile-landscape · 880 × 400 native browser pixels. Synthetic fixture only.",
+        "sha256": "4775814a8ff94570cd1a0e578c84eb64b2d1b59884b8f55c459155e9f187a6b7",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 880,
+          "height": 400,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:24.594137+00:00"
+      },
+      "placements": {
+        "EX001": {
+          "bounds": [
+            0.0,
+            0.0,
+            100.0,
+            13.75
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX002": {
+          "bounds": [
+            88.744673,
+            4.5,
+            9.89169,
+            4.5
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX003": {
+          "bounds": [
+            1.363636,
+            16.75,
+            97.272727,
+            42.097656
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX004": {
+          "bounds": [
+            2.840909,
+            37.097656,
+            94.318182,
+            5.5
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX005": {
+          "bounds": [
+            2.840909,
+            44.597656,
+            14.944957,
+            11.0
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX001",
+        "EX002",
+        "EX003",
+        "EX004",
+        "EX005"
+      ]
+    },
+    "CAP-legacy-overview-mobile-portrait": {
+      "screen": "EX000",
+      "asset": {
+        "file": "captures/legacy-overview-mobile-portrait.png",
+        "alt": "Project Overview Mobile-portrait synthetic fixture",
+        "caption": "Project Overview · Mobile-portrait · 400 × 880 native browser pixels. Synthetic fixture only.",
+        "sha256": "ecca336122d0d8c5291a0f9057bb41a2c283cee9da6bebfd8b7b17c89b46b359",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 400,
+          "height": 880,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:24.916298+00:00"
+      },
+      "placements": {
+        "EX001": {
+          "bounds": [
+            0.0,
+            0.0,
+            100.0,
+            9.204545
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX002": {
+          "bounds": [
+            72.238281,
+            3.522727,
+            21.761719,
+            2.045455
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX003": {
+          "bounds": [
+            6.0,
+            11.931818,
+            88.0,
+            22.998935
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX004": {
+          "bounds": [
+            11.25,
+            23.45348,
+            77.5,
+            2.5
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX005": {
+          "bounds": [
+            11.25,
+            27.544389,
+            32.878906,
+            5.0
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX001",
+        "EX002",
+        "EX003",
+        "EX004",
+        "EX005"
+      ]
+    },
+    "CAP-legacy-review-full": {
+      "screen": "EX010",
+      "asset": {
+        "file": "captures/legacy-review-full.png",
+        "alt": "Review Item Full synthetic fixture",
+        "caption": "Review Item · Full · 1366 × 900 native browser pixels. Synthetic fixture only.",
+        "sha256": "c720a2406bebbb694e507d29639029cc5c3bba68b07e8df9d1b1e9913ed665f1",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 1366,
+          "height": 900,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:25.223722+00:00"
+      },
+      "placements": {
+        "EX011": {
+          "bounds": [
+            13.396779,
+            0.0,
+            73.206442,
+            10.555556
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX012": {
+          "bounds": [
+            78.473874,
+            4.222222,
+            6.372392,
+            2.0
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX013": {
+          "bounds": [
+            15.153734,
+            13.222222,
+            69.692533,
+            22.487847
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX014": {
+          "bounds": [
+            16.691069,
+            24.487847,
+            66.617862,
+            2.444444
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX015": {
+          "bounds": [
+            16.691069,
+            28.487847,
+            10.322108,
+            4.888889
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX011",
+        "EX012",
+        "EX013",
+        "EX014",
+        "EX015"
+      ]
+    },
+    "CAP-legacy-review-tablet-landscape": {
+      "screen": "EX010",
+      "asset": {
+        "file": "captures/legacy-review-tablet-landscape.png",
+        "alt": "Review Item Tablet-landscape synthetic fixture",
+        "caption": "Review Item · Tablet-landscape · 1180 × 820 native browser pixels. Synthetic fixture only.",
+        "sha256": "2f35992b59eeaee58936bc765c0c75f4d02b9bfc18fafaf46e80551329dbc2a0",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 1180,
+          "height": 820,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:25.554302+00:00"
+      },
+      "placements": {
+        "EX011": {
+          "bounds": [
+            7.627119,
+            0.0,
+            84.745763,
+            11.585366
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX012": {
+          "bounds": [
+            82.962129,
+            4.634146,
+            7.376854,
+            2.195122
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX013": {
+          "bounds": [
+            9.661017,
+            14.512195,
+            80.677966,
+            24.681784
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX014": {
+          "bounds": [
+            11.440678,
+            26.876905,
+            77.118644,
+            2.682927
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX015": {
+          "bounds": [
+            11.440678,
+            31.267149,
+            11.949153,
+            5.365854
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX011",
+        "EX012",
+        "EX013",
+        "EX014",
+        "EX015"
+      ]
+    },
+    "CAP-legacy-review-tablet-portrait": {
+      "screen": "EX010",
+      "asset": {
+        "file": "captures/legacy-review-tablet-portrait.png",
+        "alt": "Review Item Tablet-portrait synthetic fixture",
+        "caption": "Review Item · Tablet-portrait · 820 × 1180 native browser pixels. Synthetic fixture only.",
+        "sha256": "1c8d8e82507489b8fb49d046e98e69e91ba65f527a187ff15bfe436387897df4",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 820,
+          "height": 1180,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:25.819469+00:00"
+      },
+      "placements": {
+        "EX011": {
+          "bounds": [
+            0.0,
+            0.0,
+            100.0,
+            7.966102
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX012": {
+          "bounds": [
+            86.457698,
+            3.177966,
+            10.615473,
+            1.525424
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX013": {
+          "bounds": [
+            2.926829,
+            10.0,
+            94.146341,
+            17.151748
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX014": {
+          "bounds": [
+            5.487805,
+            18.592426,
+            89.02439,
+            1.864407
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX015": {
+          "bounds": [
+            5.487805,
+            21.643273,
+            17.195122,
+            3.728814
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX011",
+        "EX012",
+        "EX013",
+        "EX014",
+        "EX015"
+      ]
+    },
+    "CAP-legacy-review-mobile-landscape": {
+      "screen": "EX010",
+      "asset": {
+        "file": "captures/legacy-review-mobile-landscape.png",
+        "alt": "Review Item Mobile-landscape synthetic fixture",
+        "caption": "Review Item · Mobile-landscape · 880 × 400 native browser pixels. Synthetic fixture only.",
+        "sha256": "5009c3456d223a061532fa10187741a4a2e39c3728e5bc96667e306a0712199b",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 880,
+          "height": 400,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:26.120204+00:00"
+      },
+      "placements": {
+        "EX011": {
+          "bounds": [
+            0.0,
+            0.0,
+            100.0,
+            13.75
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX012": {
+          "bounds": [
+            88.744673,
+            4.5,
+            9.89169,
+            4.5
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX013": {
+          "bounds": [
+            1.363636,
+            16.75,
+            97.272727,
+            42.097656
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX014": {
+          "bounds": [
+            2.840909,
+            37.097656,
+            94.318182,
+            5.5
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX015": {
+          "bounds": [
+            2.840909,
+            44.597656,
+            16.022727,
+            11.0
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX011",
+        "EX012",
+        "EX013",
+        "EX014",
+        "EX015"
+      ]
+    },
+    "CAP-legacy-review-mobile-portrait": {
+      "screen": "EX010",
+      "asset": {
+        "file": "captures/legacy-review-mobile-portrait.png",
+        "alt": "Review Item Mobile-portrait synthetic fixture",
+        "caption": "Review Item · Mobile-portrait · 400 × 880 native browser pixels. Synthetic fixture only.",
+        "sha256": "dff4011ac4c8c23efcfafcf899cb9ed9e7f7834a089fd28c40407d9e37e139b8",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 400,
+          "height": 880,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:26.493160+00:00"
+      },
+      "placements": {
+        "EX011": {
+          "bounds": [
+            0.0,
+            0.0,
+            100.0,
+            9.204545
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX012": {
+          "bounds": [
+            72.238281,
+            3.522727,
+            21.761719,
+            2.045455
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX013": {
+          "bounds": [
+            6.0,
+            11.931818,
+            88.0,
+            25.543324
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX014": {
+          "bounds": [
+            11.25,
+            25.997869,
+            77.5,
+            2.5
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX015": {
+          "bounds": [
+            11.25,
+            30.088778,
+            35.25,
+            5.0
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX011",
+        "EX012",
+        "EX013",
+        "EX014",
+        "EX015"
+      ]
+    },
+    "CAP-current-overview-full": {
+      "screen": "EX000",
+      "asset": {
+        "file": "captures/current-overview-full.png",
+        "alt": "Project Overview Full synthetic fixture",
+        "caption": "Project Overview · Full · 1366 × 900 native browser pixels. Synthetic fixture only.",
+        "sha256": "539d6f3604b5417ecf6787e2bed5f0f4c8dda61cb5b02c95877b5d49639afd5e",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 1366,
+          "height": 900,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:26.813552+00:00"
+      },
+      "placements": {
+        "EX001": {
+          "bounds": [
+            13.396779,
+            0.0,
+            73.206442,
+            10.555556
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX002": {
+          "bounds": [
+            78.473874,
+            4.222222,
+            6.372392,
+            2.0
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX003": {
+          "bounds": [
+            15.153734,
+            13.222222,
+            69.692533,
+            22.487847
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX004": {
+          "bounds": [
+            16.691069,
+            24.487847,
+            66.617862,
+            2.444444
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX005": {
+          "bounds": [
+            16.691069,
+            28.487847,
+            9.627791,
+            4.888889
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX001",
+        "EX002",
+        "EX003",
+        "EX004",
+        "EX005"
+      ]
+    },
+    "CAP-current-overview-tablet-landscape": {
+      "screen": "EX000",
+      "asset": {
+        "file": "captures/current-overview-tablet-landscape.png",
+        "alt": "Project Overview Tablet-landscape synthetic fixture",
+        "caption": "Project Overview · Tablet-landscape · 1180 × 820 native browser pixels. Synthetic fixture only.",
+        "sha256": "7ddd86a3686f346febf1480bfbd7079b10f4d3f3f409fbc41bf4ef800d9b78c9",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 1180,
+          "height": 820,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:27.082219+00:00"
+      },
+      "placements": {
+        "EX001": {
+          "bounds": [
+            7.627119,
+            0.0,
+            84.745763,
+            11.585366
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX002": {
+          "bounds": [
+            82.962129,
+            4.634146,
+            7.376854,
+            2.195122
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX003": {
+          "bounds": [
+            9.661017,
+            14.512195,
+            80.677966,
+            24.681784
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX004": {
+          "bounds": [
+            11.440678,
+            26.876905,
+            77.118644,
+            2.682927
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX005": {
+          "bounds": [
+            11.440678,
+            31.267149,
+            11.145392,
+            5.365854
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX001",
+        "EX002",
+        "EX003",
+        "EX004",
+        "EX005"
+      ]
+    },
+    "CAP-current-overview-tablet-portrait": {
+      "screen": "EX000",
+      "asset": {
+        "file": "captures/current-overview-tablet-portrait.png",
+        "alt": "Project Overview Tablet-portrait synthetic fixture",
+        "caption": "Project Overview · Tablet-portrait · 820 × 1180 native browser pixels. Synthetic fixture only.",
+        "sha256": "acfe00747f6166ae7408e6cbf4a55975492d6152e6b6d00e6eb010fc2d91ade3",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 820,
+          "height": 1180,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:27.438976+00:00"
+      },
+      "placements": {
+        "EX001": {
+          "bounds": [
+            0.0,
+            0.0,
+            100.0,
+            7.966102
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX002": {
+          "bounds": [
+            86.457698,
+            3.177966,
+            10.615473,
+            1.525424
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX003": {
+          "bounds": [
+            2.926829,
+            10.0,
+            94.146341,
+            17.151748
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX004": {
+          "bounds": [
+            5.487805,
+            18.592426,
+            89.02439,
+            1.864407
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX005": {
+          "bounds": [
+            5.487805,
+            21.643273,
+            16.038491,
+            3.728814
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX001",
+        "EX002",
+        "EX003",
+        "EX004",
+        "EX005"
+      ]
+    },
+    "CAP-current-overview-mobile-landscape": {
+      "screen": "EX000",
+      "asset": {
+        "file": "captures/current-overview-mobile-landscape.png",
+        "alt": "Project Overview Mobile-landscape synthetic fixture",
+        "caption": "Project Overview · Mobile-landscape · 880 × 400 native browser pixels. Synthetic fixture only.",
+        "sha256": "b94f066885ebfd84be986acaaac1cf8d22897c54e61029589c39b4347b999ff1",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 880,
+          "height": 400,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:27.641878+00:00"
+      },
+      "placements": {
+        "EX001": {
+          "bounds": [
+            0.0,
+            0.0,
+            100.0,
+            13.75
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX002": {
+          "bounds": [
+            88.744673,
+            4.5,
+            9.89169,
+            4.5
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX003": {
+          "bounds": [
+            1.363636,
+            16.75,
+            97.272727,
+            42.097656
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX004": {
+          "bounds": [
+            2.840909,
+            37.097656,
+            94.318182,
+            5.5
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX005": {
+          "bounds": [
+            2.840909,
+            44.597656,
+            14.944957,
+            11.0
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX001",
+        "EX002",
+        "EX003",
+        "EX004",
+        "EX005"
+      ]
+    },
+    "CAP-current-overview-mobile-portrait": {
+      "screen": "EX000",
+      "asset": {
+        "file": "captures/current-overview-mobile-portrait.png",
+        "alt": "Project Overview Mobile-portrait synthetic fixture",
+        "caption": "Project Overview · Mobile-portrait · 400 × 880 native browser pixels. Synthetic fixture only.",
+        "sha256": "9addae7d3828d8f4ba8a34489ec5208d11137c62229c5409b7cce6ea8fa89627",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 400,
+          "height": 880,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:27.866307+00:00"
+      },
+      "placements": {
+        "EX001": {
+          "bounds": [
+            0.0,
+            0.0,
+            100.0,
+            9.204545
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX002": {
+          "bounds": [
+            72.238281,
+            3.522727,
+            21.761719,
+            2.045455
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX003": {
+          "bounds": [
+            6.0,
+            11.931818,
+            88.0,
+            26.635298
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX004": {
+          "bounds": [
+            11.25,
+            23.45348,
+            77.5,
+            6.136364
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX005": {
+          "bounds": [
+            11.25,
+            31.180753,
+            32.878906,
+            5.0
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX001",
+        "EX002",
+        "EX003",
+        "EX004",
+        "EX005"
+      ]
+    },
+    "CAP-current-review-full": {
+      "screen": "EX010",
+      "asset": {
+        "file": "captures/current-review-full.png",
+        "alt": "Review Item Full synthetic fixture",
+        "caption": "Review Item · Full · 1366 × 900 native browser pixels. Synthetic fixture only.",
+        "sha256": "1fa8d358031d642bb04f16dba19be1cbe246a902b7b564da0d8bf25d2f3f5626",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 1366,
+          "height": 900,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:28.167926+00:00"
+      },
+      "placements": {
+        "EX011": {
+          "bounds": [
+            13.396779,
+            0.0,
+            73.206442,
+            10.555556
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX012": {
+          "bounds": [
+            78.473874,
+            4.222222,
+            6.372392,
+            2.0
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX013": {
+          "bounds": [
+            15.153734,
+            13.222222,
+            69.692533,
+            22.487847
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX014": {
+          "bounds": [
+            16.691069,
+            24.487847,
+            66.617862,
+            2.444444
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX015": {
+          "bounds": [
+            16.691069,
+            28.487847,
+            10.322108,
+            4.888889
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX011",
+        "EX012",
+        "EX013",
+        "EX014",
+        "EX015"
+      ]
+    },
+    "CAP-current-review-tablet-landscape": {
+      "screen": "EX010",
+      "asset": {
+        "file": "captures/current-review-tablet-landscape.png",
+        "alt": "Review Item Tablet-landscape synthetic fixture",
+        "caption": "Review Item · Tablet-landscape · 1180 × 820 native browser pixels. Synthetic fixture only.",
+        "sha256": "20a921e9775f9089a757fd63480a8d05232504513737dd80f40aee00cd238b4f",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 1180,
+          "height": 820,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:28.456532+00:00"
+      },
+      "placements": {
+        "EX011": {
+          "bounds": [
+            7.627119,
+            0.0,
+            84.745763,
+            11.585366
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX012": {
+          "bounds": [
+            82.962129,
+            4.634146,
+            7.376854,
+            2.195122
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX013": {
+          "bounds": [
+            9.661017,
+            14.512195,
+            80.677966,
+            24.681784
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX014": {
+          "bounds": [
+            11.440678,
+            26.876905,
+            77.118644,
+            2.682927
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX015": {
+          "bounds": [
+            11.440678,
+            31.267149,
+            11.949153,
+            5.365854
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX011",
+        "EX012",
+        "EX013",
+        "EX014",
+        "EX015"
+      ]
+    },
+    "CAP-current-review-tablet-portrait": {
+      "screen": "EX010",
+      "asset": {
+        "file": "captures/current-review-tablet-portrait.png",
+        "alt": "Review Item Tablet-portrait synthetic fixture",
+        "caption": "Review Item · Tablet-portrait · 820 × 1180 native browser pixels. Synthetic fixture only.",
+        "sha256": "7ce5f98b16d153a8529c5b731e1f25a611a6597d19867e6150956d80d6416832",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 820,
+          "height": 1180,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:28.705335+00:00"
+      },
+      "placements": {
+        "EX011": {
+          "bounds": [
+            0.0,
+            0.0,
+            100.0,
+            7.966102
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX012": {
+          "bounds": [
+            86.457698,
+            3.177966,
+            10.615473,
+            1.525424
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX013": {
+          "bounds": [
+            2.926829,
+            10.0,
+            94.146341,
+            17.151748
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX014": {
+          "bounds": [
+            5.487805,
+            18.592426,
+            89.02439,
+            1.864407
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX015": {
+          "bounds": [
+            5.487805,
+            21.643273,
+            17.195122,
+            3.728814
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX011",
+        "EX012",
+        "EX013",
+        "EX014",
+        "EX015"
+      ]
+    },
+    "CAP-current-review-mobile-landscape": {
+      "screen": "EX010",
+      "asset": {
+        "file": "captures/current-review-mobile-landscape.png",
+        "alt": "Review Item Mobile-landscape synthetic fixture",
+        "caption": "Review Item · Mobile-landscape · 880 × 400 native browser pixels. Synthetic fixture only.",
+        "sha256": "82b7bd8fc6fad34ae8cbad566722dbc7c26e2b3be7628819afeb6fb6a7c32ef6",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 880,
+          "height": 400,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:28.884888+00:00"
+      },
+      "placements": {
+        "EX011": {
+          "bounds": [
+            0.0,
+            0.0,
+            100.0,
+            13.75
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX012": {
+          "bounds": [
+            88.744673,
+            4.5,
+            9.89169,
+            4.5
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX013": {
+          "bounds": [
+            1.363636,
+            16.75,
+            97.272727,
+            42.097656
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX014": {
+          "bounds": [
+            2.840909,
+            37.097656,
+            94.318182,
+            5.5
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX015": {
+          "bounds": [
+            2.840909,
+            44.597656,
+            16.022727,
+            11.0
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX011",
+        "EX012",
+        "EX013",
+        "EX014",
+        "EX015"
+      ]
+    },
+    "CAP-current-review-mobile-portrait": {
+      "screen": "EX010",
+      "asset": {
+        "file": "captures/current-review-mobile-portrait.png",
+        "alt": "Review Item Mobile-portrait synthetic fixture",
+        "caption": "Review Item · Mobile-portrait · 400 × 880 native browser pixels. Synthetic fixture only.",
+        "sha256": "6e570b2813eb5891533d9954f85766a3bd98ac408c91fb133e18c2ede7062883",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 400,
+          "height": 880,
+          "input": "CSS viewport; physical device not tested"
+        },
+        "kind": "synthetic-fixture",
+        "provenance": "Original fictional fixture HTML, captured in isolated Chromium; no actual project or person.",
+        "captureTime": "2026-12-28T16:26:29.043200+00:00"
+      },
+      "placements": {
+        "EX011": {
+          "bounds": [
+            0.0,
+            0.0,
+            100.0,
+            9.204545
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX012": {
+          "bounds": [
+            72.238281,
+            3.522727,
+            21.761719,
+            2.045455
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX013": {
+          "bounds": [
+            6.0,
+            11.931818,
+            88.0,
+            29.179688
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX014": {
+          "bounds": [
+            11.25,
+            25.997869,
+            77.5,
+            6.136364
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        },
+        "EX015": {
+          "bounds": [
+            11.25,
+            33.725142,
+            35.25,
+            5.0
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured actual fixture DOM rectangle in native browser viewport."
+        }
+      },
+      "order": [
+        "EX011",
+        "EX012",
+        "EX013",
+        "EX014",
+        "EX015"
+      ]
+    }
+  },
+  "assetSizes": {
+    "captures/legacy-overview-full.png": [
+      1366,
+      900
+    ],
+    "captures/legacy-overview-tablet-landscape.png": [
+      1180,
+      820
+    ],
+    "captures/legacy-overview-tablet-portrait.png": [
+      820,
+      1180
+    ],
+    "captures/legacy-overview-mobile-landscape.png": [
+      880,
+      400
+    ],
+    "captures/legacy-overview-mobile-portrait.png": [
+      400,
+      880
+    ],
+    "captures/legacy-review-full.png": [
+      1366,
+      900
+    ],
+    "captures/legacy-review-tablet-landscape.png": [
+      1180,
+      820
+    ],
+    "captures/legacy-review-tablet-portrait.png": [
+      820,
+      1180
+    ],
+    "captures/legacy-review-mobile-landscape.png": [
+      880,
+      400
+    ],
+    "captures/legacy-review-mobile-portrait.png": [
+      400,
+      880
+    ],
+    "captures/current-overview-full.png": [
+      1366,
+      900
+    ],
+    "captures/current-overview-tablet-landscape.png": [
+      1180,
+      820
+    ],
+    "captures/current-overview-tablet-portrait.png": [
+      820,
+      1180
+    ],
+    "captures/current-overview-mobile-landscape.png": [
+      880,
+      400
+    ],
+    "captures/current-overview-mobile-portrait.png": [
+      400,
+      880
+    ],
+    "captures/current-review-full.png": [
+      1366,
+      900
+    ],
+    "captures/current-review-tablet-landscape.png": [
+      1180,
+      820
+    ],
+    "captures/current-review-tablet-portrait.png": [
+      820,
+      1180
+    ],
+    "captures/current-review-mobile-landscape.png": [
+      880,
+      400
+    ],
+    "captures/current-review-mobile-portrait.png": [
+      400,
+      880
+    ]
+  },
+  "viewOrder": [
+    "Full",
+    "Tablet",
+    "Mobile"
+  ],
+  "defaultView": "Full",
+  "viewportProfiles": {
+    "Full": {
+      "description": "Native full capture"
+    },
+    "Tablet": {
+      "landscape": [
+        1180,
+        820
+      ],
+      "portrait": [
+        820,
+        1180
+      ]
+    },
+    "Mobile": {
+      "landscape": [
+        880,
+        400
+      ],
+      "portrait": [
+        400,
+        880
+      ]
+    }
+  },
+  "guideRevisionBySet": {
+    "example-current": "1.0.0",
+    "example-legacy": "1.0.0"
+  }
+}

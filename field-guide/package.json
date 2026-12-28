@@ -1,0 +1,15 @@
+{
+  "name": "portable-development-field-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 scripts/build_transport.py",
+    "start": "python3 scripts/serve.py",
+    "capture:example": "python3 scripts/capture_example.py",
+    "test": "python3 tests/test_viewer.py && node tests/test_storage.mjs",
+    "test:storage": "node tests/test_storage.mjs",
+    "configure:site": "node scripts/configure-site.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

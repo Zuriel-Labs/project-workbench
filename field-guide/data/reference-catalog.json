@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "categories": {
+    "EX": {
+      "name": "Example",
+      "next": 16
+    }
+  },
+  "chapters": [
+    {
+      "id": "example",
+      "name": "Example Screens",
+      "subtitle": "Fictional interface states",
+      "screens": [
+        "EX000",
+        "EX010"
+      ]
+    }
+  ],
+  "screens": {
+    "EX000": {
+      "id": "EX000",
+      "category": "EX",
+      "chapter": "example",
+      "name": "Project Overview",
+      "variant": "",
+      "indexLabel": "Project Overview",
+      "references": [
+        "EX000",
+        "EX001",
+        "EX002",
+        "EX003",
+        "EX004",
+        "EX005"
+      ]
+    },
+    "EX010": {
+      "id": "EX010",
+      "category": "EX",
+      "chapter": "example",
+      "name": "Review Item",
+      "variant": "",
+      "indexLabel": "Review Item",
+      "references": [
+        "EX010",
+        "EX011",
+        "EX012",
+        "EX013",
+        "EX014",
+        "EX015"
+      ]
+    }
+  },
+  "references": {
+    "EX000": {
+      "id": "EX000",
+      "screen": "EX000",
+      "kind": "screen",
+      "title": "Whole Screen",
+      "desc": "",
+      "aliases": []
+    },
+    "EX001": {
+      "id": "EX001",
+      "screen": "EX000",
+      "kind": "element",
+      "title": "Application Header",
+      "desc": "",
+      "aliases": []
+    },
+    "EX002": {
+      "id": "EX002",
+      "screen": "EX000",
+      "kind": "element",
+      "title": "Build Label",
+      "desc": "",
+      "aliases": []
+    },
+    "EX003": {
+      "id": "EX003",
+      "screen": "EX000",
+      "kind": "element",
+      "title": "Content Panel",
+      "desc": "",
+      "aliases": []
+    },
+    "EX004": {
+      "id": "EX004",
+      "screen": "EX000",
+      "kind": "element",
+      "title": "Example Status",
+      "desc": "",
+      "aliases": []
+    },
+    "EX005": {
+      "id": "EX005",
+      "screen": "EX000",
+      "kind": "element",
+      "title": "Primary Action",
+      "desc": "",
+      "aliases": []
+    },
+    "EX010": {
+      "id": "EX010",
+      "screen": "EX010",
+      "kind": "screen",
+      "title": "Whole Screen",
+      "desc": "",
+      "aliases": []
+    },
+    "EX011": {
+      "id": "EX011",
+      "screen": "EX010",
+      "kind": "element",
+      "title": "Application Header",
+      "desc": "",
+      "aliases": []
+    },
+    "EX012": {
+      "id": "EX012",
+      "screen": "EX010",
+      "kind": "element",
+      "title": "Build Label",
+      "desc": "",
+      "aliases": []
+    },
+    "EX013": {
+      "id": "EX013",
+      "screen": "EX010",
+      "kind": "element",
+      "title": "Content Panel",
+      "desc": "",
+      "aliases": []
+    },
+    "EX014": {
+      "id": "EX014",
+      "screen": "EX010",
+      "kind": "element",
+      "title": "Example Status",
+      "desc": "",
+      "aliases": []
+    },
+    "EX015": {
+      "id": "EX015",
+      "screen": "EX010",
+      "kind": "element",
+      "title": "Primary Action",
+      "desc": "",
+      "aliases": []
+    }
+  }
+}

@@ -1,0 +1,2136 @@
+{
+  "server/discover": {
+    "supportedVersions": [
+      "2026-07-28"
+    ],
+    "capabilities": {
+      "tools": {}
+    }
+  },
+  "tools/list": {
+    "tools": [
+      {
+        "name": "record_issue_draft_chat_feedback",
+        "description": "Record explicit owner feedback on exact pending issue draft, retire only that decision; never creates work.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "decision_id": {
+              "type": "string"
+            },
+            "request_id": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "object"
+            },
+            "feedback": {
+              "type": "string"
+            },
+            "owner_authored": {
+              "type": "boolean"
+            },
+            "explicit_feedback": {
+              "type": "boolean"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "decision_id",
+            "scope",
+            "feedback",
+            "owner_authored",
+            "explicit_feedback",
+            "source_ref",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "claim_issue_draft_feedback",
+        "description": "Lease exact draft feedback and read immutable original scope/request snapshot, not an approval.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "feedback_id": {
+              "type": "string"
+            },
+            "claim_token": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "feedback_id",
+            "claim_token"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "read_issue_draft_feedback_file_chunk",
+        "description": "Read one bounded verified original intake attachment chunk by live draft feedback claim.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "feedback_id": {
+              "type": "string"
+            },
+            "claim_token": {
+              "type": "string"
+            },
+            "file_id": {
+              "type": "string"
+            },
+            "index": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "feedback_id",
+            "claim_token",
+            "file_id",
+            "index"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "publish_revised_issue_draft",
+        "description": "Publish new exact immutable draft revision from claimed owner feedback; original draft and private request attachments retained. Body excludes internal request marker; does not approve/create.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "feedback_id": {
+              "type": "string"
+            },
+            "claim_token": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "feedback_id",
+            "claim_token",
+            "title",
+            "body",
+            "source_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "get_issue_queue",
+        "description": "Read durable project queue, actual issue library, independent settings, exact dispatch reservation and receipts.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "observe_issue_library",
+        "description": "Record verified GitHub issue open/closed status and independently verified owner authority; no external action.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "source_id": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "issues": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "number": {
+                    "type": "integer"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "state": {
+                    "enum": [
+                      "open",
+                      "closed"
+                    ]
+                  },
+                  "closed_at": {
+                    "type": "string"
+                  },
+                  "owner_authorized": {
+                    "type": "boolean"
+                  },
+                  "authority_ref": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "number",
+                  "title",
+                  "description",
+                  "url",
+                  "state"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "project_id",
+            "source_id",
+            "observed_at",
+            "source_ref",
+            "issues"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "recommend_issue_order",
+        "description": "Record evidence-backed order recommendation without changing active or queued ordering.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "expected_revision": {
+              "type": "integer"
+            },
+            "operation_id": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "order": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "project_id",
+            "expected_revision",
+            "operation_id",
+            "reason",
+            "source_ref",
+            "order"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "auto_order_issue_queue",
+        "description": "Reorder only eligible queued issues when Auto-Order enabled; never starts work.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "expected_revision": {
+              "type": "integer"
+            },
+            "operation_id": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "order": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "project_id",
+            "expected_revision",
+            "operation_id",
+            "reason",
+            "source_ref",
+            "order"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "select_next_issue",
+        "description": "Reserve exact next eligible issue via CAS; current auto-implementation or explicit PM Start only. Returns immutable deterministic task reservation; does not launch work.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "expected_revision": {
+              "type": "integer"
+            },
+            "operation_id": {
+              "type": "string"
+            },
+            "issue_key": {
+              "type": "string"
+            },
+            "worker_ref": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "expected_revision",
+            "operation_id",
+            "issue_key",
+            "worker_ref",
+            "source_ref",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "reconcile_queue_dispatch",
+        "description": "Refresh original dispatch reservation after independently verified no-worker evidence; same worker and task ID only, never launches.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "expected_revision": {
+              "type": "integer"
+            },
+            "operation_id": {
+              "type": "string"
+            },
+            "issue_key": {
+              "type": "string"
+            },
+            "worker_ref": {
+              "type": "string"
+            },
+            "task_id": {
+              "type": "string"
+            },
+            "no_worker_verified": {
+              "type": "boolean"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "expected_revision",
+            "operation_id",
+            "issue_key",
+            "worker_ref",
+            "task_id",
+            "no_worker_verified",
+            "source_ref",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "complete_issue_queue_root",
+        "description": "Clear exact selected queue root only after verified actual GitHub closure/history or completed Site work and terminal dispatch task; never launches.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "expected_revision": {
+              "type": "integer"
+            },
+            "operation_id": {
+              "type": "string"
+            },
+            "issue_key": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "expected_revision",
+            "operation_id",
+            "issue_key",
+            "source_ref",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "split_issue_request",
+        "description": "Split one exact claimed broad request into individually reviewable child scopes, sharing immutable verified private original attachments; no issue creation.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "type": "string"
+            },
+            "claim_token": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "request_text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "request_text"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "request_id",
+            "claim_token",
+            "source_ref",
+            "children"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "prepare_review_attachments",
+        "description": "Stage exact owner-private files for immutable PM scope. No external fetch or public URLs.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "object"
+            },
+            "idempotency_key": {
+              "type": "string"
+            },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          },
+          "required": [
+            "project_id",
+            "scope",
+            "idempotency_key",
+            "files"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "upload_review_attachment_chunk",
+        "description": "Upload one 49,152 byte exact chunk (last shorter).",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "set_id": {
+              "type": "string"
+            },
+            "file_id": {
+              "type": "string"
+            },
+            "index": {
+              "type": "integer"
+            },
+            "base64": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "set_id",
+            "file_id",
+            "index",
+            "base64"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "finish_review_attachment",
+        "description": "Verify assembled immutable file SHA, size and type.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "set_id": {
+              "type": "string"
+            },
+            "file_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "set_id",
+            "file_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "claim_issue_request",
+        "description": "Lease one exact private owner request; renew using same token. No GitHub mutation.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "type": "string"
+            },
+            "claim_token": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request_id",
+            "claim_token"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "read_issue_request_file_chunk",
+        "description": "Read one bounded verified private file chunk by live claim; never export without explicit authorization.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "type": "string"
+            },
+            "claim_token": {
+              "type": "string"
+            },
+            "file_id": {
+              "type": "string"
+            },
+            "index": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "request_id",
+            "claim_token",
+            "file_id",
+            "index"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "publish_issue_request_draft",
+        "description": "Publish exact draft gate for owner approval; no GitHub creation or attachment transfer.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "type": "string"
+            },
+            "claim_token": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request_id",
+            "claim_token",
+            "title",
+            "body",
+            "source_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "record_site_work_issue",
+        "description": "Record the exact approved private Site work draft as a durable queued issue; no GitHub issue or publication.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "type": "string"
+            },
+            "decision_id": {
+              "type": "string"
+            },
+            "candidate": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request_id",
+            "decision_id",
+            "candidate",
+            "source_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "select_site_work_issue",
+        "description": "Explicitly select one exact approved queued Site work issue when no other work is active; no execution or publication.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "site_work_issue_id": {
+              "type": "string"
+            },
+            "candidate": {
+              "type": "string"
+            },
+            "worker_ref": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "site_work_issue_id",
+            "candidate",
+            "worker_ref",
+            "source_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "read_site_work_file_chunk",
+        "description": "Read one verified private attachment chunk for selected Site work; no external transfer.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "site_work_issue_id": {
+              "type": "string"
+            },
+            "candidate": {
+              "type": "string"
+            },
+            "worker_ref": {
+              "type": "string"
+            },
+            "file_id": {
+              "type": "string"
+            },
+            "index": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "site_work_issue_id",
+            "candidate",
+            "worker_ref",
+            "file_id",
+            "index"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "complete_site_work_issue",
+        "description": "Record verified completion of exact selected Site work; does not approve or perform publication.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "site_work_issue_id": {
+              "type": "string"
+            },
+            "candidate": {
+              "type": "string"
+            },
+            "worker_ref": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "site_work_issue_id",
+            "candidate",
+            "worker_ref",
+            "source_ref",
+            "detail"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "record_issue_request_created",
+        "description": "Record actual verified GitHub issue after exact accepted owner draft; preserves current issue and backlog.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "type": "string"
+            },
+            "decision_id": {
+              "type": "string"
+            },
+            "issue_number": {
+              "type": "integer"
+            },
+            "issue_url": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request_id",
+            "decision_id",
+            "issue_number",
+            "issue_url",
+            "source_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "fail_issue_request",
+        "description": "Record verified failure of exact claimed request.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "type": "string"
+            },
+            "claim_token": {
+              "type": "string"
+            },
+            "detail": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request_id",
+            "claim_token",
+            "detail",
+            "source_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "record_pipeline_stage",
+        "description": "Append verified actual stage receipt tied to current root and designated PR. Merge stages accept exact PM approval with merge_after_pm:true or separately approved legacy merge. Release always separate. New verified selected root may supply previous_root_closed exact historical closure/completion evidence only after prior approvals handled. No external actions.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "stage": {
+              "enum": [
+                "issue_draft",
+                "selected",
+                "planning",
+                "implementation",
+                "qa",
+                "showcase",
+                "pm_testing",
+                "independent_review",
+                "merge_ready",
+                "merged",
+                "release_ready",
+                "deployed",
+                "completed"
+              ]
+            },
+            "issue_number": {
+              "type": "integer"
+            },
+            "pr_number": {
+              "type": "integer"
+            },
+            "pr_head": {
+              "type": "string"
+            },
+            "next_action": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            },
+            "decision_id": {
+              "type": "string"
+            },
+            "delivery_url": {
+              "type": "string"
+            },
+            "previous_root_closed": {
+              "type": "object",
+              "properties": {
+                "issue_number": {
+                  "type": "integer"
+                },
+                "issue_url": {
+                  "type": "string"
+                },
+                "closed_at": {
+                  "type": "string"
+                },
+                "source_ref": {
+                  "type": "string"
+                },
+                "completion_ref": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "issue_number",
+                "issue_url",
+                "closed_at",
+                "source_ref",
+                "completion_ref"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "project_id",
+            "stage",
+            "next_action",
+            "source_ref",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "record_pm_chat_feedback",
+        "description": "Record explicit owner-authored feedback on exact pending PM Showcase; retire candidate and return same issue/PR to planning. Does not approve or execute.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "decision_id": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "object"
+            },
+            "showcase_digest": {
+              "type": "string"
+            },
+            "feedback": {
+              "type": "string"
+            },
+            "owner_authored": {
+              "type": "boolean"
+            },
+            "explicit_feedback": {
+              "type": "boolean"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "decision_id",
+            "scope",
+            "showcase_digest",
+            "feedback",
+            "owner_authored",
+            "explicit_feedback",
+            "source_ref",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "mark_pm_feedback_handled",
+        "description": "Record verified owner feedback handling receipt.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "feedback_id": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "feedback_id",
+            "source_ref",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "prepare_visual_attention",
+        "description": "Stage verified private visual groups, raster manifest and globally unique numbered options. No pending attention until all exact raster bytes are verified and published.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "scope_key": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "feedback",
+                "decision",
+                "review"
+              ]
+            },
+            "title": {
+              "type": "string"
+            },
+            "detail": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "source_url": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            },
+            "groups": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "group_key": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "source_ref": {
+                    "type": "string"
+                  },
+                  "image": {
+                    "type": "object",
+                    "properties": {
+                      "sha256": {
+                        "type": "string"
+                      },
+                      "bytes": {
+                        "type": "integer"
+                      },
+                      "mime": {
+                        "enum": [
+                          "image/png",
+                          "image/jpeg"
+                        ]
+                      },
+                      "width": {
+                        "type": "integer"
+                      },
+                      "height": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "sha256",
+                      "bytes",
+                      "mime",
+                      "width",
+                      "height"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "options": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string"
+                        },
+                        "crop": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer"
+                          },
+                          "minItems": 4,
+                          "maxItems": 4
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "crop"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "group_key",
+                  "title",
+                  "source_ref",
+                  "image",
+                  "options"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "project_id",
+            "scope_key",
+            "kind",
+            "title",
+            "detail",
+            "source_ref",
+            "observed_at",
+            "groups"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "upload_visual_asset_chunk",
+        "description": "Transfer one exact raw image chunk of 49152 bytes (last chunk shorter) encoded as base64, zero-based index. Owner-only staging; no public URL.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "set_id": {
+              "type": "string"
+            },
+            "group_key": {
+              "type": "string"
+            },
+            "index": {
+              "type": "integer"
+            },
+            "base64": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "set_id",
+            "group_key",
+            "index",
+            "base64"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "finish_visual_asset",
+        "description": "Assemble and validate all raster chunks against immutable size, SHA-256, MIME and dimensions; record only verified private board.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "set_id": {
+              "type": "string"
+            },
+            "group_key": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "set_id",
+            "group_key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "discard_visual_draft",
+        "description": "Discard exact unpublished owner visual draft without deleting durable allocated IDs or stored evidence. Hidden from staging, blocks all asset reads/uploads/publication. Never discards a published Attention.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "set_id": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "set_id",
+            "source_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "publish_visual_attention",
+        "description": "Publish immutable staged visual decision only when every verified private raster board is stored. Does not execute external action.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "set_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "set_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "record_visual_chat_response",
+        "description": "Record actual explicit owner-authored visual option IDs cited in chat. Exactly one global ID per group; immutable receipt; not formal approval.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "attention_id": {
+              "type": "string"
+            },
+            "option_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "notes": {
+              "type": "string"
+            },
+            "owner_authored": {
+              "type": "boolean"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "attention_id",
+            "option_ids",
+            "owner_authored",
+            "source_ref",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "publish_attention",
+        "description": "Publish exact non-approval owner feedback/decision/review required. Never authorizes external execution.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "scope_key": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "feedback",
+                "decision",
+                "review"
+              ]
+            },
+            "title": {
+              "type": "string"
+            },
+            "detail": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "source_url": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "scope_key",
+            "kind",
+            "title",
+            "detail",
+            "source_ref",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "attach_attention_prompt",
+        "description": "Attach one immutable, exact verified pending nonvisual question to its original evidence digest; does not alter original attention or authorize execution.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "attention_id": {
+              "type": "string"
+            },
+            "expected_base_digest": {
+              "type": "string"
+            },
+            "prompt": {
+              "type": "object",
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "choice",
+                    "text"
+                  ]
+                },
+                "question": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "label"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "recommended_option_id": {
+                  "type": "string"
+                },
+                "allow_notes": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "mode",
+                "question"
+              ],
+              "additionalProperties": false
+            },
+            "source_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "attention_id",
+            "expected_base_digest",
+            "prompt",
+            "source_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "resolve_attention",
+        "description": "Resolve or supersede only from verified owner response or superseding evidence. Responded dashboard text is a distinct owner intent, never an approval receipt.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "attention_id": {
+              "type": "string"
+            },
+            "state": {
+              "enum": [
+                "resolved",
+                "superseded"
+              ]
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "detail": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "attention_id",
+            "state",
+            "source_ref",
+            "detail",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "claim_registration",
+        "description": "Claim exact owner request to verify a project source; use native source connector, never fetch arbitrary URL.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "finish_registration",
+        "description": "Record confirmed native registered project or actual failure; exact registered source must match.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "type": "string"
+            },
+            "state": {
+              "enum": [
+                "verified",
+                "failed"
+              ]
+            },
+            "project_id": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "detail": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request_id",
+            "state",
+            "source_ref",
+            "detail",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "record_sync_health",
+        "description": "Record finish of actual reconciliation including unsuccessful poll. This does not update worker leases or source evidence.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "ok",
+                "failed"
+              ]
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "source_ref",
+            "summary",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "observe_pipeline",
+        "description": "Record independently verified selected or historical issue and approved backlog. Never selects or mutates GitHub issues.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "issue_role": {
+              "enum": [
+                "selected",
+                "historical",
+                "unclassified",
+                "no_current_issue"
+              ]
+            },
+            "recorded_issue_number": {
+              "type": "integer"
+            },
+            "backlog": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "number": {
+                    "type": "integer"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "number",
+                  "title",
+                  "url"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "issue_role",
+            "backlog",
+            "source_ref",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "start_task",
+        "description": "Record actual verified running worker start, with stable task ID and optional already claimed request ID. Never infer from claim alone.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "task_id": {
+              "type": "string"
+            },
+            "worker_ref": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            },
+            "request_id": {
+              "type": "string"
+            },
+            "started_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "task_id",
+            "worker_ref",
+            "source_ref",
+            "summary",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "update_task",
+        "description": "Heartbeat or update a verified still-running exact worker. A fresh observation is required; stale lease becomes Verification Pending, never automatic completion.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "task_id": {
+              "type": "string"
+            },
+            "worker_ref": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "task_id",
+            "worker_ref",
+            "source_ref",
+            "summary",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "finish_task",
+        "description": "Record exact verified completed, failed or safely paused worker outcome. Linked completed/failed requests resolve atomically; completed guide requires verified URL, completed shelf/resume requires checkpoint/no-active-work proof, paused requires checkpoint and retains claim.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "task_id": {
+              "type": "string"
+            },
+            "worker_ref": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            },
+            "state": {
+              "enum": [
+                "completed",
+                "failed",
+                "paused"
+              ]
+            },
+            "checkpoint": {
+              "type": "string"
+            },
+            "guide_url": {
+              "type": "string"
+            },
+            "proof": {
+              "enum": [
+                "paused_at_checkpoint",
+                "resumed_from_checkpoint",
+                "no_active_work"
+              ]
+            }
+          },
+          "required": [
+            "project_id",
+            "task_id",
+            "worker_ref",
+            "source_ref",
+            "summary",
+            "observed_at",
+            "state"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "observe_guide",
+        "description": "Register or update an independently verified existing project-specific Guide URL without creating a task or changing shelf/approval.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "expected_revision": {
+              "type": "integer"
+            },
+            "guide_url": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "expected_revision",
+            "guide_url",
+            "source_ref",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "record_owner_chat_approval",
+        "description": "Record only an explicitly owner-authored exact chat/voice approval, referencing the verified owner message receipt and exact existing decision scope. Does not execute any external action.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "decision_id": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "object"
+            },
+            "showcase_digest": {
+              "type": "string"
+            },
+            "confirmed": {
+              "type": "boolean"
+            },
+            "owner_authored": {
+              "type": "boolean"
+            },
+            "explicit_approval": {
+              "type": "boolean"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "decision_id",
+            "scope",
+            "confirmed",
+            "owner_authored",
+            "explicit_approval",
+            "source_ref",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "get_workspace",
+        "description": "Read verified private projects and exact durable review gates.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "register_project",
+        "description": "Register a verified repository or Sites project, no inferred workflow.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "github",
+                "sites"
+              ]
+            },
+            "source_id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "source_url": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            },
+            "historical_shelf_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "source_id",
+            "name",
+            "source_url",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "observe_project",
+        "description": "Record actual evidence and workflow, with exact expected revision. Active requires an agent task. Unverified requires investigation attempts.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "expected_revision": {
+              "type": "integer"
+            },
+            "workflow": {
+              "enum": [
+                "working",
+                "waiting",
+                "completed",
+                "verification_pending",
+                "unverified"
+              ]
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "source_kind": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            },
+            "verification_attempts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "evidence": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "project_id",
+            "expected_revision",
+            "workflow",
+            "source_ref",
+            "source_kind",
+            "summary",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "publish_review_gate",
+        "description": "Publish exact immutable review decision. New pr_showcase requires explicit scope.merge_after_pm:true for normal automatic verified PR merge (false only explicit exception). Legacy scope/approval remains unchanged; release and local_showcase stay separate. PM Testing/pr_showcase or local_showcase requires verified Showcase payload (candidate, delivery_version, changes, what_to_test, checks, exclusions, approval_scope, boundaries, links with kind/label/url/source_ref). Legacy pending exact gate can attach once.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string"
+            },
+            "expected_revision": {
+              "type": "integer"
+            },
+            "scope": {
+              "type": "object"
+            },
+            "attachment_set_id": {
+              "type": "string"
+            },
+            "showcase": {
+              "type": "object",
+              "properties": {
+                "candidate": {
+                  "type": "string"
+                },
+                "attachment_set_id": {
+                  "type": "string"
+                },
+                "delivery_version": {
+                  "type": "string"
+                },
+                "changes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "what_to_test": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "checks": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "exclusions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "approval_scope": {
+                  "type": "string"
+                },
+                "boundaries": {
+                  "type": "string"
+                },
+                "text_artifacts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "sha256": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "source_ref": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "sha256",
+                      "text",
+                      "source_ref"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "links": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "app",
+                          "guide",
+                          "artifact",
+                          "pr",
+                          "issue"
+                        ]
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      },
+                      "source_ref": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "label",
+                      "url",
+                      "source_ref"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "candidate",
+                "delivery_version",
+                "changes",
+                "what_to_test",
+                "checks",
+                "exclusions",
+                "approval_scope",
+                "boundaries",
+                "links"
+              ],
+              "additionalProperties": false
+            },
+            "title": {
+              "type": "string"
+            },
+            "detail": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "project_id",
+            "expected_revision",
+            "scope",
+            "title",
+            "detail",
+            "source_ref",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "supersede_review_gate",
+        "description": "Retire one no-longer-valid pending candidate after verified supersession, preserving historical record.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "decision_id": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision_id",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "list_requests",
+        "description": "Read pending/claimed owner intents and accepted unhandled exact decisions.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "claim_request",
+        "description": "Claim one pending owner request before acting; never implies pause or completion.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "record_request_outcome",
+        "description": "Record verified outcome after claim; acknowledged shelf/resume requires actual checkpoint or no-active-work proof, guide requires verified URL.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "type": "string"
+            },
+            "state": {
+              "enum": [
+                "acknowledged",
+                "failed"
+              ]
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "detail": {
+              "type": "string"
+            },
+            "observed_at": {
+              "type": "string"
+            },
+            "proof": {
+              "enum": [
+                "paused_at_checkpoint",
+                "resumed_from_checkpoint",
+                "no_active_work"
+              ]
+            },
+            "checkpoint": {
+              "type": "string"
+            },
+            "guide_url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request_id",
+            "state",
+            "source_ref",
+            "detail",
+            "observed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "mark_approval_handled",
+        "description": "Record actual handling receipt for exact accepted gate. Automatic PM merge remains queued until verified exact merged receipt, or disposition candidate_changed with verified mismatch. Does not merge or deploy.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "decision_id": {
+              "type": "string"
+            },
+            "source_ref": {
+              "type": "string"
+            },
+            "disposition": {
+              "enum": [
+                "candidate_changed"
+              ]
+            }
+          },
+          "required": [
+            "decision_id",
+            "source_ref"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  }
+}

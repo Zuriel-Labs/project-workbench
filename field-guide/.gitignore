@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.openai/hosting.json
+node_modules/
+packs/
+private-storage/
